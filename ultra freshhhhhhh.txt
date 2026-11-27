@@ -1,0 +1,109 @@
+#include <stdio.h>
+
+#define MAX 50
+
+int main() {
+    /* Parallel arrays to store up to 50 student records */
+    char name[MAX][40];
+    char branch[MAX][20];
+    int seat[MAX];
+
+    /* Control and helper variables */
+    int count = 0;
+    int choice = 0;
+    int i;
+    int searchSno;
+    int idx;
+
+    /* Repeat main menu until user chooses Exit (4) */
+    do {
+        printf("\n========================================\n");
+        printf("     EXAM SEATING ARRANGEMENT SYSTEM\n");
+        printf("========================================\n");
+        printf("1. Add student (name, branch)\n");
+        printf("2. Assign seat numbers in order added\n");
+        printf("3. Search a student's seat by S.No.\n");
+        printf("4. Exit\n");
+        printf("----------------------------------------\n");
+        printf("Enter your choice (1-4): ");
+
+        /* Read menu choice */
+        scanf("%d", &choice);
+
+        switch (choice) {
+            case 1:
+                /* Functionality 1: Add student (name, branch) */
+                if (count >= MAX) {
+                    printf("\nArray is full. Cannot add more than %d students.\n", MAX);
+                } else {
+                    printf("\nEnter student name: ");
+                    scanf(" %[^\n]", name[count]);
+
+                    printf("Enter branch: ");
+                    scanf(" %[^\n]", branch[count]);
+
+                    /* Seat is 0 until Option 2 assigns seats */
+                    seat[count] = 0;
+                    count++;
+
+                    printf("Student added with S.No. %d\n", count);
+                }
+                break;
+
+            case 2:
+                /* Functionality 2: Assign seat numbers in the order students were added */
+                if (count == 0) {
+                    printf("\nNo students added yet.\n");
+                } else {
+                    for (i = 0; i < count; i++) {
+                        seat[i] = i + 1;
+                    }
+
+                    printf("\n%-8s %-25s %-15s %-10s\n", "S. No.", "Student Name", "Branch", "Seat No.");
+                    printf("------------------------------------------------------------------\n");
+
+                    for (i = 0; i < count; i++) {
+                        printf("%-8d %-25s %-15s %-10d\n", i + 1, name[i], branch[i], seat[i]);
+                    }
+                }
+                break;
+
+            case 3:
+                /* Functionality 3: Search a student's seat by S.No. */
+                if (count == 0) {
+                    printf("\nNo records available to search.\n");
+                } else {
+                    printf("\nEnter S.No. to search: ");
+                    scanf("%d", &searchSno);
+
+                    if (searchSno < 1 || searchSno > count) {
+                        printf("S.No. does not exist.\n");
+                    } else {
+                        idx = searchSno - 1;
+                        printf("\nS.No.: %d\n", searchSno);
+                        printf("Name: %s\n", name[idx]);
+                        printf("Branch: %s\n", branch[idx]);
+
+                        if (seat[idx] == 0) {
+                            printf("Seat No.: Not assigned yet (choose Option 2 first).\n");
+                        } else {
+                            printf("Seat No.: %d\n", seat[idx]);
+                        }
+                    }
+                }
+                break;
+
+            case 4:
+                /* Exit the program */
+                printf("\nExiting Exam Seating Arrangement System. Goodbye!\n");
+                break;
+
+            default:
+                /* Handle invalid menu choices */
+                printf("\nInvalid choice. Please enter 1 to 4.\n");
+                break;
+        }
+    } while (choice != 4);
+
+    return 0;
+}
